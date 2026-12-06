@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BLOW TO SAVE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<!-- Everything is loaded as plain scripts, so double-clicking index.html works (no server needed, no internet needed) -->
+<script src="lib/three.min.js"></script>
+<script src="blow_input.js"></script>
+<script src="data/cards.js"></script>
+<script src="data/room_part1.js"></script>
+<script src="data/room.js"></script>   <!-- the point cloud; missing = stand-in room -->
+<script src="data/fires.js"></script>
+<script src="data/papers_1.js"></script>
+<script src="data/papers_2.js"></script>
+<script src="data/papers_3.js"></script>
+<script src="data/papers_4.js"></script>  <!-- broadside images for the 3D sheets -->  <!-- optional fire positions -->
+</head>
+<body>
+
+<!-- 1. The 3D reading room (point cloud + fires) is drawn into this canvas -->
+<canvas id="scene"></canvas>
+
+<!-- Background music: put music.ogg or music.mp3 into the data folder -->
+<audio id="music" loop preload="auto">
+  <source src="data/music.ogg" type="audio/ogg">
+  <source src="data/music.mp3" type="audio/mpeg">
+  <source src="data/music.m4a" type="audio/mp4">
+</audio>
+
+<!-- In-game HUD: sits in the black cinema bars -->
+<div id="hud">
+  <div id="hudTop"><span class="brand2">BLOW TO SAVE</span><span id="timeTrack"><span id="timeLine"></span></span><span id="timeNum">40</span></div>
+  <aside id="detail">
+    <div id="dInner">
+      <div id="dNo"><span id="dNum">01</span><span id="dOf">/ 08</span></div>
+      <div id="dPaperRow">
+<div id="dPaper"><img id="dImg" alt=""><div id="dBurn"></div><div id="dStamp"></div></div></div>
+      <h3 id="dTitle"></h3>
+      <blockquote id="dLines"></blockquote>
+      <div id="dStats" class="stats"></div>
+    </div>
+  </aside>
+  <div id="hudBottom">
+    <div id="caption"><div id="capNo"></div><div id="capTitle"></div><div id="capMeta"></div></div>
+    <div id="capRight"><div id="capState"></div><div id="fireMeter"><span class="fmLbl">Fire</span><span id="fmTrack"><span id="fmBar"></span></span></div><div id="fmHint"></div><div id="tally"></div></div>
+  </div>
+</div>
+
+<!-- 2. Top bar: title, timer -->
+<div id="topbar">
+  <div class="brand">BLOW TO SAVE <span>National Library of Scotland · Broadsides 1650–1910</span></div>
+  <div id="timer">40</div>
+</div>
+
+<!-- 3. Number labels that float above each fire in the room -->
+<div id="labels"></div>
+
+<!-- 4. The 8 broadside cards along the bottom -->
+<div id="cards"></div>
+
+<!-- 5. Full-screen messages: start, results, twist -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="charred" x="-10%" y="-30%" width="120%" height="160%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="3" seed="7" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="g"/>
+  <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.32" result="holes"/>
+  <feComposite in="d" in2="holes" operator="in"/>
+</filter></svg>
+<div id="finale" class="out"></div>
+<div id="overlay" class="show">
+  <div id="overlayBody"></div>
+</div>
+
+<!-- 6. Small control strip (hide it with H during the show) -->
+<div id="controls">
+  <button id="connectBtn">Connect Arduino</button>
+  <button id="calBtn">Measure room noise</button>
+  <label>Blow threshold <input id="thr" type="range" min="2" max="400" value="40"> <b id="thrVal">40</b></label>
+  <span id="meter"><span id="meterFill"></span><span id="meterLine"></span></span>
+  <span id="status">Keyboard: ← → aim · hold Space to blow · Enter to start · E export log · Shift+R reset archive · H hide · M music on/off</span>
+</div>
+
+<script src="silhouettes.js"></script>
+<script src="portraits.js"></script>
+<script src="silhouettes_png.js"></script>
+<script src="title_fire.js"></script>
+<script src="paper_burn.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
